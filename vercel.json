@@ -1,10 +1,6 @@
 {
   "rewrites": [
     {
-      "source": "/portfolio/:slug",
-      "destination": "/portfolio/[slug].html"
-    },
-    {
       "source": "/commercial",
       "destination": "/commercial.html"
     },

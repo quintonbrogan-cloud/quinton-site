@@ -62,7 +62,7 @@ function observeVideos(root) {
 
 function makeTile(p, label) {
   var a = document.createElement('a');
-  a.className = 'tile'; a.href = '/portfolio/' + p.slug;
+  a.className = 'tile'; a.href = '/portfolio/' + p.slug; a.setAttribute('aria-label', p.title);
   a.appendChild(coverMedia(p));
   var s = splitTitle(p.title);
   a.insertAdjacentHTML('beforeend', '<div class="t"><b>' + s[0] + '</b><span>' + (s[1] || label || '') + '</span></div>');
@@ -156,7 +156,8 @@ function renderProject() {
   });
   if (!item) return;
   var sec = SECTIONS.filter(function (s) { return s.key === key; })[0];
-  document.title = item.title + ' - Quinton Brogan';
+  var pre = document.getElementById('detail').hasAttribute('data-pre');
+  if (!pre) document.title = item.title + ' - Quinton Brogan';
   document.querySelectorAll('.nav a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === sec.href); });
 
   var url = item.video;
@@ -164,7 +165,7 @@ function renderProject() {
   if (item.type === 'vimeo') url += '?title=0&byline=0&portrait=0';
   if (item.type === 'wistia') url += '?autoPlay=false';
   var s = splitTitle(item.title);
-  document.getElementById('detail').innerHTML =
+  if (!pre) document.getElementById('detail').innerHTML =
     (item.type === 'file'
       ? '<div class="player"><video src="' + url + '" controls playsinline preload="metadata"></video></div>'
       : '<div class="player"><iframe src="' + url + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>') +

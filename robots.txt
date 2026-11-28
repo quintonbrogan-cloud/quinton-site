@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /_ideas/
+
+Sitemap: https://quintonbrogan.com/sitemap.xml
