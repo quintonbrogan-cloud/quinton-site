@@ -27,7 +27,6 @@ const PORTFOLIO = {
     { slug: "marshalls-activewear-15s", title: "Marshalls \"Activewear\" 15s", video: "https://player.vimeo.com/video/867277742", type: "vimeo", coverImage: "/covers/marshalls-activewear-15s.jpg" },
     { slug: "top-golf", title: "Top Golf", video: "https://player.vimeo.com/video/738006171", type: "vimeo", cover: "/covers/top-golf.webm" },
     { slug: "hartford-hospital", title: "Hartford Hospital", video: "https://player.vimeo.com/video/909166695", type: "vimeo", cover: "/covers/middlesex-hospital.webm" },
-    { slug: "aaa", title: "AAA", video: "https://player.vimeo.com/video/639342583", type: "vimeo", cover: "/covers/aaa.webm" },
     { slug: "middlesex-hospital", title: "Middlesex Hospital", video: "https://player.vimeo.com/video/680629442", type: "vimeo", cover: "/covers/maple.webm" },
     { slug: "vans-heaven", title: "Vans - Heaven", video: "https://www.youtube.com/embed/_2e9hdyEomI", type: "youtube", cover: "/covers/vans-heaven.webm" },
     { slug: "peerspace", title: "Peerspace", video: "https://player.vimeo.com/video/1036602916", type: "vimeo", cover: "/covers/peerspace.webm", foodBev: 7 },
@@ -42,6 +41,7 @@ const PORTFOLIO = {
     { slug: "keurig", title: "Keurig", video: "https://fast.wistia.net/embed/iframe/craqv82le1", type: "wistia", cover: "/covers/keurig.webm", foodBev: 4 },
     { slug: "seventh-generation-dish-soap", title: "Seventh Generation - Dish Soap", video: "/media/seventh-generation-metaverse.mp4?v=2", type: "file", cover: "/covers/seventh-generation-metaverse.webm?v=2" },
     { slug: "hartford-athletic", title: "Hartford Athletic - Soccer City", video: "https://player.vimeo.com/video/304629666", type: "vimeo", coverImage: "/covers/hartford-athletic.jpg" },
+    { slug: "aaa", title: "AAA", video: "https://player.vimeo.com/video/639342583", type: "vimeo", cover: "/covers/aaa.webm" },
     { slug: "aaa-seriously-golf", title: "AAA Seriously - Golf", video: "https://player.vimeo.com/video/630160010", type: "vimeo", cover: "/covers/aaa-seriously-golf.webm" },
     { slug: "hartford-healthcare-turn-to-us", title: "Hartford Healthcare - Turn to Us", video: "https://player.vimeo.com/video/1053154383", type: "vimeo", cover: "/covers/hartford-healthcare-turn-to-us.webm", hideHome: true },
     { slug: "hartford-healthcare-top-team", title: "Hartford Healthcare - Top Team", video: "https://player.vimeo.com/video/912257303", type: "vimeo", cover: "/covers/hartford-healthcare-top-team.webm", hideHome: true }
