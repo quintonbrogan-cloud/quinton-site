@@ -107,7 +107,13 @@ function renderCredits(key) {
 function renderHome() {
   var items = PORTFOLIO.commercial.filter(function (p) { return !p.hideHome; }).map(function (p) { return Object.assign({ cat: 'Commercial' }, p); });
   [['musicVideo', 'Music Video'], ['doc', 'Doc']].forEach(function (c) {
-    PORTFOLIO[c[0]].forEach(function (p) { if (p.showHome) items.push(Object.assign({ cat: c[1] }, p)); });
+    PORTFOLIO[c[0]].forEach(function (p) {
+      if (!p.showHome) return;
+      // homeBefore: slug of the spot this item should sit in front of on the home page (else it goes last)
+      var it = Object.assign({ cat: c[1] }, p), at = -1;
+      if (p.homeBefore) items.forEach(function (q, k) { if (q.slug === p.homeBefore) at = k; });
+      if (at >= 0) items.splice(at, 0, it); else items.push(it);
+    });
   });
 
   if (typeof HERO_REEL !== 'undefined') {

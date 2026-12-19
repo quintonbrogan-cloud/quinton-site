@@ -36,10 +36,10 @@ const PORTFOLIO = {
     { slug: "wawa", title: "WAWA", video: "https://player.vimeo.com/video/1072106602", type: "vimeo", cover: "/covers/wawa.webm", foodBev: 3 },
     { slug: "dr-sheffields", title: "Dr. Sheffields", video: "https://player.vimeo.com/video/349157045", type: "vimeo", cover: "/covers/dr-sheffields.webm" },
     { slug: "jeep", title: "Jeep", video: "https://player.vimeo.com/video/373308699", type: "vimeo", cover: "/covers/jeep.webm" },
-    { slug: "keurig", title: "Keurig", video: "https://fast.wistia.net/embed/iframe/craqv82le1", type: "wistia", cover: "/covers/keurig.webm", foodBev: 4 },
+    { slug: "seventh-generation-laundry-powder", title: "Seventh Generation - Laundry Powder", video: "/media/seventh-generation-powder.mp4", type: "file", cover: "/covers/seventh-generation-powder.webm" },
     { slug: "hammerhead", title: "Hammerhead", video: "https://player.vimeo.com/video/454148137", type: "vimeo", cover: "/covers/hammerhead.webm?v=4" },
     { slug: "discover-the-tuscan-olive-trees-growing-in-california", title: "Mitsubishi x Atlas Obscura", video: "https://www.youtube.com/embed/dDVbwwbh05A", type: "youtube", coverImage: "/covers/discover-the-tuscan-olive-trees-growing-in-california.jpg" },
-    { slug: "seventh-generation-laundry-powder", title: "Seventh Generation - Laundry Powder", video: "/media/seventh-generation-powder.mp4", type: "file", cover: "/covers/seventh-generation-powder.webm" },
+    { slug: "keurig", title: "Keurig", video: "https://fast.wistia.net/embed/iframe/craqv82le1", type: "wistia", cover: "/covers/keurig.webm", foodBev: 4 },
     { slug: "seventh-generation-dish-soap", title: "Seventh Generation - Dish Soap", video: "/media/seventh-generation-metaverse.mp4?v=2", type: "file", cover: "/covers/seventh-generation-metaverse.webm?v=2" },
     { slug: "hartford-athletic", title: "Hartford Athletic - Soccer City", video: "https://player.vimeo.com/video/304629666", type: "vimeo", coverImage: "/covers/hartford-athletic.jpg" },
     { slug: "aaa-seriously-golf", title: "AAA Seriously - Golf", video: "https://player.vimeo.com/video/630160010", type: "vimeo", cover: "/covers/aaa-seriously-golf.webm" },
@@ -57,7 +57,7 @@ const PORTFOLIO = {
   ],
 
   doc: [
-    { slug: "chris-brickley-x-red-bull", title: "Chris Brickley x Red Bull", video: "https://player.vimeo.com/video/372786655", type: "vimeo", cover: "/covers/chris-brickley-x-red-bull.webm?v=2", showHome: true },
+    { slug: "chris-brickley-x-red-bull", title: "Chris Brickley x Red Bull", video: "https://player.vimeo.com/video/372786655", type: "vimeo", cover: "/covers/chris-brickley-x-red-bull.webm?v=2", showHome: true, homeBefore: "hammerhead" },
     { slug: "new-tribe-rising", title: "New Tribe Rising", video: "https://player.vimeo.com/video/286334354", type: "vimeo", coverImage: "/covers/new-tribe-rising.jpg" },
     { slug: "discover-the-tuscan-olive-trees-growing-in-california", title: "Mitsubishi x Atlas Obscura", video: "https://www.youtube.com/embed/dDVbwwbh05A", type: "youtube", coverImage: "/covers/discover-the-tuscan-olive-trees-growing-in-california.jpg" }
   ]
