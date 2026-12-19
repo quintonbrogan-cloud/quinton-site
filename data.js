@@ -9,7 +9,7 @@ const PORTFOLIO = {
     { slug: "duracell-stocking-the-sleigh", title: "Duracell - Stocking The Sleigh", video: "https://player.vimeo.com/video/1243264642", type: "vimeo", cover: "/covers/duracell-stocking-the-sleigh.webm" },
     { slug: "best-buy", title: "Best Buy - iPhone 15", video: "https://fast.wistia.net/embed/iframe/pv6df2jktj", type: "wistia", cover: "/covers/best-buy.webm", hero: "/hero/best-buy.webm" },
     { slug: "pga2k-nsw2", title: "PGA2K- Tiger", video: "https://player.vimeo.com/video/1150499022", type: "vimeo", cover: "/covers/pga2k-nsw2.webm" },
-    { slug: "amarillo-national-bank-home-loans", title: "Amarillo National Bank - Home Loans", video: "/media/amarillo-national-bank-home-loans.mp4", type: "file", cover: "/covers/amarillo-national-bank-home-loans.webm?v=2" },
+    { slug: "amarillo-national-bank-home-loans", title: "Amarillo National Bank - Home Loans", video: "/media/amarillo-national-bank-home-loans.mp4", type: "file", cover: "/covers/amarillo-national-bank-home-loans.webm?v=3" },
     { slug: "delloitte-brand-film", title: "Delloitte Brand Film", video: "https://fast.wistia.net/embed/iframe/rihr0ex733", type: "wistia", cover: "/covers/delloitte-brand-film.webm" },
     { slug: "connecticut-lottery-keno-yeah", title: "CONNECTICUT LOTTERY KENO YEAH", video: "https://player.vimeo.com/video/1013596748", type: "vimeo", cover: "/covers/connecticut-lottery-keno-yeah.webm" },
     { slug: "seventh-generation-laundry-packs", title: "Seventh Generation - Laundry Packs", video: "/media/seventh-generation-bloom.mp4", type: "file", cover: "/covers/seventh-generation-bloom.webm" },
