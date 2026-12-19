@@ -42,9 +42,9 @@ const PORTFOLIO = {
     { slug: "seventh-generation-dish-soap", title: "Seventh Generation - Dish Soap", video: "/media/seventh-generation-metaverse.mp4?v=2", type: "file", cover: "/covers/seventh-generation-metaverse.webm?v=2" },
     { slug: "hartford-athletic", title: "Hartford Athletic - Soccer City", video: "https://player.vimeo.com/video/304629666", type: "vimeo", coverImage: "/covers/hartford-athletic.jpg" },
     { slug: "aaa", title: "AAA", video: "https://player.vimeo.com/video/639342583", type: "vimeo", cover: "/covers/aaa.webm" },
-    { slug: "aaa-seriously-golf", title: "AAA Seriously - Golf", video: "https://player.vimeo.com/video/630160010", type: "vimeo", cover: "/covers/aaa-seriously-golf.webm" },
+    { slug: "aaa-seriously-golf", title: "AAA Seriously - Golf", video: "https://player.vimeo.com/video/630160010", type: "vimeo", cover: "/covers/aaa-seriously-golf.webm", hideHome: true },
     { slug: "hartford-healthcare-turn-to-us", title: "Hartford Healthcare - Turn to Us", video: "https://player.vimeo.com/video/1053154383", type: "vimeo", cover: "/covers/hartford-healthcare-turn-to-us.webm", hideHome: true },
-    { slug: "hartford-healthcare-top-team", title: "Hartford Healthcare - Top Team", video: "https://player.vimeo.com/video/912257303", type: "vimeo", cover: "/covers/hartford-healthcare-top-team.webm", hideHome: true }
+    { slug: "hartford-healthcare-top-team", title: "Hartford Healthcare - Top Team", video: "https://player.vimeo.com/video/912257303", type: "vimeo", cover: "/covers/hartford-healthcare-top-team.webm" }
   ],
 
   musicVideo: [
