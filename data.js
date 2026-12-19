@@ -40,6 +40,9 @@ const PORTFOLIO = {
     { slug: "hartford-athletic", title: "Hartford Athletic - Soccer City", video: "https://player.vimeo.com/video/304629666", type: "vimeo", coverImage: "/covers/hartford-athletic.jpg" },
     { slug: "hartford-hospital", title: "Hartford Hospital", video: "https://player.vimeo.com/video/909166695", type: "vimeo", cover: "/covers/middlesex-hospital.webm" },
     { slug: "discover-the-tuscan-olive-trees-growing-in-california", title: "Mitsubishi x Atlas Obscura", video: "https://www.youtube.com/embed/dDVbwwbh05A", type: "youtube", coverImage: "/covers/discover-the-tuscan-olive-trees-growing-in-california.jpg" },
+    { slug: "seventh-generation-laundry-packs", title: "Seventh Generation - Laundry Packs", video: "/media/seventh-generation-bloom.mp4", type: "file", cover: "/covers/seventh-generation-bloom.webm" },
+    { slug: "seventh-generation-laundry-powder", title: "Seventh Generation - Laundry Powder", video: "/media/seventh-generation-powder.mp4", type: "file", cover: "/covers/seventh-generation-powder.webm" },
+    { slug: "seventh-generation-dish-soap", title: "Seventh Generation - Dish Soap", video: "/media/seventh-generation-metaverse.mp4", type: "file", cover: "/covers/seventh-generation-metaverse.webm" },
     { slug: "hartford-healthcare-turn-to-us", title: "Hartford Healthcare - Turn to Us", video: "https://player.vimeo.com/video/1053154383", type: "vimeo", cover: "/covers/hartford-healthcare-turn-to-us.webm", hideHome: true },
     { slug: "hartford-healthcare-top-team", title: "Hartford Healthcare - Top Team", video: "https://player.vimeo.com/video/912257303", type: "vimeo", cover: "/covers/hartford-healthcare-top-team.webm", hideHome: true }
   ],
