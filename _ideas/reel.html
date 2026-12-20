@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea 5 · Reel Player</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{background:#000;color:#fff;font-family:Inter,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .stage{position:fixed;inset:0}
+  .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}
+  .stage video.on{opacity:1}
+  .shade{position:fixed;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0,rgba(0,0,0,0) 45%),linear-gradient(to bottom,rgba(0,0,0,.5) 0,rgba(0,0,0,0) 20%)}
+  header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:22px 32px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;z-index:3}
+  header nav{display:flex;gap:24px;color:#ccc}
+  .info{position:fixed;left:32px;bottom:180px;z-index:3}
+  .info .k{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#bbb}
+  .info h2{font-size:clamp(32px,5vw,72px);font-weight:300;letter-spacing:-.02em;line-height:1;margin-top:10px}
+  .info .watch{display:inline-block;margin-top:18px;font-size:13px;border:1px solid rgba(255,255,255,.5);padding:9px 16px;border-radius:999px}
+  .strip{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;gap:8px;padding:0 32px 28px;overflow-x:auto;scrollbar-width:none}
+  .strip::-webkit-scrollbar{display:none}
+  .th{flex:0 0 200px;aspect-ratio:16/9;position:relative;cursor:pointer;opacity:.5;transition:opacity .3s;border-radius:3px;overflow:hidden}
+  .th video{width:100%;height:100%;object-fit:cover}
+  .th.on,.th:hover{opacity:1}
+  .th .bar{position:absolute;left:0;bottom:0;height:2px;background:#fff;width:0}
+  .th.on .bar{animation:fill 7s linear forwards}
+  @keyframes fill{to{width:100%}}
+  @media (max-width:800px){header nav{display:none}header{padding:16px}.info{left:16px;bottom:140px}.strip{padding:0 16px 16px}.th{flex-basis:140px}}
+</style></head><body>
+<div class="stage" id="stage"></div><div class="shade"></div>
+<header><span>Quinton Brogan · Director of Photography</span><nav><a>Commercial</a><a>Music Video</a><a>Doc</a><a>About</a></nav></header>
+<div class="info"><div class="k" id="k"></div><h2 id="h"></h2><a class="watch" id="w">Watch full spot →</a></div>
+<div class="strip" id="strip"></div>
+<script src="/data.js"></script><script src="common.js"></script>
+<script>
+  var items = ideaItems('commercial'), stage=document.getElementById('stage'), strip=document.getElementById('strip'), big={}, cur=-1, timer;
+  items.forEach(function(it,k){
+    var d=document.createElement('div'); d.className='th'; d.appendChild(ideaVideo(it.cover));
+    d.insertAdjacentHTML('beforeend','<div class="bar"></div>');
+    d.onclick=function(){ go(k); }; strip.appendChild(d);
+  });
+  function go(k){
+    cur=k; var it=items[k];
+    if(!big[k]){ big[k]=ideaVideo(it.cover,true); stage.appendChild(big[k]); }
+    big[k].currentTime=0; big[k].play();
+    Object.keys(big).forEach(function(i){ big[i].classList.toggle('on', +i===k); });
+    strip.querySelectorAll('.th').forEach(function(t,i){ t.classList.toggle('on', i===k); });
+    var t=strip.children[k]; strip.scrollTo({left:t.offsetLeft-32,behavior:'smooth'});
+    document.getElementById('k').textContent=it.category+' · '+String(k+1).padStart(2,'0')+'/'+items.length;
+    document.getElementById('h').textContent=it.title;
+    document.getElementById('w').href='/portfolio/'+it.slug;
+    clearTimeout(timer); timer=setTimeout(function(){ go((cur+1)%items.length); },7000);
+  }
+  go(0); ideaObserve(strip);
+</script>
+</body></html>

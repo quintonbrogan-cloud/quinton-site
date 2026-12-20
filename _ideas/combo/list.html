@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quinton Brogan</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  #bg{position:fixed;inset:0;z-index:0;background:#0a0a0a}
+  #bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
+  #bg video.on{opacity:.5}
+  header{background:rgba(10,10,10,.6);backdrop-filter:blur(10px)}
+  .intro{position:relative;z-index:2;padding:150px 32px 40px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+  .intro h1{font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(44px,7vw,110px);letter-spacing:-.03em;line-height:.9}
+  .intro p{color:#888;font-size:13px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+  ul{position:relative;z-index:2;list-style:none;padding:0 32px 10vh}
+  li a{display:grid;grid-template-columns:56px 1fr auto;align-items:baseline;gap:20px;padding:14px 0;border-top:1px solid rgba(255,255,255,.12);transition:color .2s,padding .3s}
+  li:last-child a{border-bottom:1px solid rgba(255,255,255,.12)}
+  .n{font-size:12px;color:#666;font-variant-numeric:tabular-nums}
+  .c{font-family:'Space Grotesk',sans-serif;font-size:clamp(24px,3.4vw,50px);font-weight:700;letter-spacing:-.02em;line-height:1.05;text-transform:uppercase}
+  .s{font-size:13px;color:#999;text-align:right}
+  ul:hover li a{color:rgba(255,255,255,.25)}
+  ul li a:hover{color:#fff;padding-left:12px}
+  ul li a:hover .s{color:#ddd}
+  .thumb{display:none}
+  @media (max-width:800px){.intro,ul{padding-left:16px;padding-right:16px}.intro{padding-top:130px;flex-direction:column;align-items:flex-start}
+    li a{grid-template-columns:1fr;gap:6px}.s{text-align:left}.thumb{display:block;aspect-ratio:16/9;width:100%;margin-top:8px;background:#111}.thumb video,.thumb img{width:100%;height:100%;object-fit:cover}}
+</style></head><body>
+<div id="bg"></div>
+<header><a class="logo" href="index.html">Quinton Brogan</a><nav id="nav"><a data-c="commercial" href="list.html?c=commercial">Commercial</a><a data-c="foodBev" href="list.html?c=foodBev">Food / Bev</a><a data-c="musicVideo" href="list.html?c=musicVideo">Music Video</a><a data-c="doc" href="list.html?c=doc">Doc</a><a href="equipment.html">Equipment</a><a href="about.html">About</a></nav></header>
+<section class="intro"><h1 id="h"></h1><p id="cnt"></p></section>
+<ul id="list"></ul>
+<footer><span>©2026 Quinton Brogan</span><a href="https://www.instagram.com/quintonbrogan/" target="_blank" rel="noopener">Instagram</a></footer>
+<script src="/data.js"></script><script src="../common.js"></script>
+<script>
+  var labels = { commercial: 'Commercial', foodBev: 'Food / Bev', musicVideo: 'Music Video', doc: 'Doc' };
+  var c = new URLSearchParams(location.search).get('c'); if (!labels[c]) c = 'commercial';
+  document.title = labels[c] + ' — Quinton Brogan';
+  document.getElementById('h').textContent = labels[c];
+  document.querySelectorAll('#nav a[data-c]').forEach(function(a){ a.classList.toggle('on', a.dataset.c === c); });
+  var items = c === 'foodBev' ? PORTFOLIO.commercial.filter(function(p){ return p.foodBev; }) : PORTFOLIO[c];
+  document.getElementById('cnt').textContent = items.length + (items.length === 1 ? ' project' : ' projects');
+  var list = document.getElementById('list'), bg = document.getElementById('bg'), vids = {}, mobile = matchMedia('(max-width:800px)').matches;
+  function split(t){ var s = t.split(/\s+[-–]\s+/); return s.length > 1 ? [s[0], s.slice(1).join(' - ')] : [t, '']; }
+  function still(p){ return p.coverImage || ('https://vumbnail.com/' + (p.video.split('/video/')[1] || '') + '.jpg'); }
+  items.forEach(function(p, k){
+    var s = split(p.title), li = document.createElement('li');
+    li.innerHTML = '<a href="/portfolio/' + p.slug + '"><span class="n">' + String(k + 1).padStart(2, '0') + '</span><span class="c">' + s[0] + '</span><span class="s">' + (s[1] || '') + '</span></a>';
+    var a = li.firstChild;
+    if (mobile) {
+      var t = document.createElement('div'); t.className = 'thumb';
+      if (p.cover) t.appendChild(ideaVideo(p.cover)); else { var im = document.createElement('img'); im.loading = 'lazy'; im.src = still(p); t.appendChild(im); }
+      a.appendChild(t);
+    } else a.addEventListener('mouseenter', function(){
+      if (!vids[p.slug]) {
+        var el;
+        if (p.cover) el = ideaVideo(p.cover, true);
+        else { el = document.createElement('img'); el.src = still(p); el.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s'; }
+        vids[p.slug] = el; bg.appendChild(el);
+      }
+      Object.keys(vids).forEach(function(k2){ var on = k2 === p.slug; vids[k2].classList.toggle('on', on); if (vids[k2].tagName === 'IMG') vids[k2].style.opacity = on ? .5 : 0; });
+      if (vids[p.slug].play) { var pp = vids[p.slug].play(); if (pp && pp.catch) pp.catch(function(){}); }
+    });
+    list.appendChild(li);
+  });
+  list.addEventListener('mouseleave', function(){ Object.values(vids).forEach(function(v){ v.classList.remove('on'); if (v.tagName === 'IMG') v.style.opacity = 0; }); });
+  if (mobile) ideaObserve(list);
+</script>
+</body></html>

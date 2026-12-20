@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea 2 · Credits List</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#111;color:#f2f2f2;font-family:'Space Grotesk',sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  #bg{position:fixed;inset:0;z-index:0}
+  #bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
+  #bg video.on{opacity:.55}
+  header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:baseline;padding:22px 32px;background:rgba(17,17,17,.6);backdrop-filter:blur(10px);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  header nav{display:flex;gap:24px;color:#aaa}
+  .intro{position:relative;z-index:2;padding:12vh 32px 6vh;max-width:900px}
+  .intro h1{font-size:clamp(40px,6vw,88px);font-weight:500;letter-spacing:-.03em;line-height:.95}
+  .intro p{margin-top:18px;color:#aaa;font-family:Inter,sans-serif;font-size:15px}
+  ul{position:relative;z-index:2;list-style:none;padding:0 32px 10vh}
+  li a{display:grid;grid-template-columns:56px 1fr auto;align-items:baseline;gap:20px;padding:14px 0;border-top:1px solid rgba(255,255,255,.12);transition:color .2s, padding .3s}
+  li:last-child a{border-bottom:1px solid rgba(255,255,255,.12)}
+  .n{font-size:12px;color:#777}
+  .c{font-size:clamp(24px,3.6vw,52px);font-weight:700;letter-spacing:-.02em;line-height:1.05;text-transform:uppercase}
+  .s{font-family:Inter,sans-serif;font-size:13px;color:#999;text-align:right}
+  ul:hover li a{color:rgba(255,255,255,.28)}
+  ul li a:hover{color:#fff;padding-left:12px}
+  .thumb{display:none}
+  @media (max-width:800px){header nav{display:none}header,.intro,ul{padding-left:16px;padding-right:16px}
+    li a{grid-template-columns:1fr;gap:6px}.n,.s{text-align:left}.thumb{display:block;aspect-ratio:16/9;width:100%;margin-top:8px}.thumb video{width:100%;height:100%;object-fit:cover}}
+</style></head><body>
+<div id="bg"></div>
+<header><span>Quinton Brogan — DP</span><nav><a>Work</a><a>Equipment</a><a>About</a></nav></header>
+<section class="intro"><h1>Commercial, music video &amp; documentary cinematography.</h1><p>Director of Photography based in New England. Hover a title to see the work.</p></section>
+<ul id="list"></ul>
+<script src="/data.js"></script><script src="common.js"></script>
+<script>
+  var items = ideaItems(), list = document.getElementById('list'), bg = document.getElementById('bg'), vids = {};
+  var mobile = matchMedia('(max-width:800px)').matches;
+  items.forEach(function(it, k){
+    var li = document.createElement('li');
+    li.innerHTML = '<a href="/portfolio/'+it.slug+'"><span class="n">'+String(k+1).padStart(2,'0')+'</span><span class="c">'+it.client+'</span><span class="s">'+(it.spot? it.spot+' · ':'')+it.category+'</span></a>';
+    if (mobile){ var t=document.createElement('div'); t.className='thumb'; t.appendChild(ideaVideo(it.cover)); li.firstChild.appendChild(t); }
+    else li.firstChild.addEventListener('mouseenter', function(){
+      if (!vids[it.slug]) { vids[it.slug] = ideaVideo(it.cover, true); bg.appendChild(vids[it.slug]); }
+      Object.keys(vids).forEach(function(s){ vids[s].classList.toggle('on', s===it.slug); });
+      vids[it.slug].play();
+    });
+    list.appendChild(li);
+  });
+  list.addEventListener('mouseleave', function(){ Object.values(vids).forEach(function(v){ v.classList.remove('on'); }); });
+  if (mobile) ideaObserve(list);
+</script>
+</body></html>

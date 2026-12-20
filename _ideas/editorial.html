@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea 3 · Editorial</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#f1ede6;color:#1d1b18;font-family:Fraunces,serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  header{display:flex;justify-content:space-between;padding:22px 40px;border-bottom:1px solid #d6d0c4}
+  header nav{display:flex;gap:26px}
+  .mast{padding:7vh 40px 5vh;display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;border-bottom:1px solid #d6d0c4}
+  .mast h1{font-weight:300;font-size:clamp(56px,11vw,180px);line-height:.85;letter-spacing:-.04em}
+  .mast h1 em{font-style:italic;font-weight:300}
+  .mast .side{max-width:260px;font-size:17px;line-height:1.4}
+  .work{display:grid;grid-template-columns:repeat(12,1fr);gap:56px 32px;padding:56px 40px}
+  .card video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#ddd6ca}
+  .card .meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;gap:12px}
+  .card h3{font-weight:500;font-size:22px;letter-spacing:-.01em}
+  .card h3 i{font-weight:300}
+  .card:nth-child(6n+1){grid-column:1/9}
+  .card:nth-child(6n+2){grid-column:9/13;align-self:end}
+  .card:nth-child(6n+3){grid-column:2/7}
+  .card:nth-child(6n+4){grid-column:7/13;margin-top:80px}
+  .card:nth-child(6n+5){grid-column:1/6;margin-top:-40px}
+  .card:nth-child(6n){grid-column:6/13}
+  footer{padding:40px;border-top:1px solid #d6d0c4;display:flex;justify-content:space-between}
+  @media (max-width:800px){header nav{display:none}header,.mast,.work,footer{padding-left:16px;padding-right:16px}.mast{grid-template-columns:1fr}
+    .work{grid-template-columns:1fr;gap:40px}.work .card{grid-column:1/-1!important;margin-top:0!important}}
+</style></head><body>
+<header><span class="mono">Quinton Brogan</span><nav class="mono"><a>Commercial</a><a>Music Video</a><a>Doc</a><a>About</a></nav></header>
+<section class="mast"><h1>Quinton<br><em>Brogan</em></h1><div class="side">Director of Photography working across commercial, music video and documentary. Based in New England.</div></section>
+<section class="work" id="work"></section>
+<footer class="mono"><span>©2026</span><span>Instagram ↗</span></footer>
+<script src="/data.js"></script><script src="common.js"></script>
+<script>
+  var w = document.getElementById('work');
+  ideaItems('commercial').forEach(function(it,k){
+    var a=document.createElement('a'); a.className='card'; a.href='/portfolio/'+it.slug;
+    a.appendChild(ideaVideo(it.cover));
+    a.insertAdjacentHTML('beforeend','<div class="meta"><h3>'+it.client+(it.spot?' <i>'+it.spot+'</i>':'')+'</h3><span class="mono">'+String(k+1).padStart(2,'0')+'</span></div>');
+    w.appendChild(a);
+  });
+  ideaObserve(w);
+</script>
+</body></html>

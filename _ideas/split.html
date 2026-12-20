@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea 4 · Split Screen</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#fff;color:#151515;font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{display:grid;grid-template-columns:minmax(300px,32%) 1fr}
+  aside{position:sticky;top:0;height:100vh;padding:36px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid #eee}
+  .name{font-size:22px;font-weight:600;letter-spacing:-.01em}
+  .role{color:#888;font-size:14px;margin-top:4px}
+  nav{margin-top:40px;display:flex;flex-direction:column;gap:10px;font-size:15px}
+  nav a.on{font-weight:600}
+  .current .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#999}
+  .current .c{font-size:40px;font-weight:600;letter-spacing:-.03em;line-height:1.05;margin-top:10px}
+  .current .s{font-size:16px;color:#666;margin-top:6px;min-height:1.4em}
+  .current .count{font-size:13px;color:#999;margin-top:18px;font-variant-numeric:tabular-nums}
+  .bottom{font-size:12px;color:#999}
+  main{padding:14px;display:flex;flex-direction:column;gap:14px}
+  main a{display:block}
+  main video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#f2f2f2;border-radius:2px}
+  .mcap{display:none}
+  @media (max-width:800px){.wrap{grid-template-columns:1fr}aside{position:static;height:auto;padding:20px 16px;border:0}.current{display:none}main{padding:0 16px}
+    .mcap{display:block;font-size:14px;font-weight:500;margin:8px 0 18px}.mcap span{color:#888;font-weight:400}}
+</style></head><body>
+<div class="wrap">
+  <aside>
+    <div><div class="name">Quinton Brogan</div><div class="role">Director of Photography — New England</div>
+      <nav><a class="on">Commercial</a><a>Music Video</a><a>Doc</a><a>Equipment</a><a>About</a></nav></div>
+    <div class="current"><div class="k">Now viewing</div><div class="c" id="cc"></div><div class="s" id="cs"></div><div class="count" id="cn"></div></div>
+    <div class="bottom">Instagram · ©2026</div>
+  </aside>
+  <main id="m"></main>
+</div>
+<script src="/data.js"></script><script src="common.js"></script>
+<script>
+  var items = ideaItems('commercial'), m = document.getElementById('m');
+  items.forEach(function(it,k){
+    var a=document.createElement('a'); a.href='/portfolio/'+it.slug; a.dataset.k=k;
+    a.appendChild(ideaVideo(it.cover));
+    a.insertAdjacentHTML('beforeend','<div class="mcap">'+it.client+' <span>'+(it.spot||'')+'</span></div>');
+    m.appendChild(a);
+  });
+  function show(k){ var it=items[k]; cc.textContent=it.client; cs.textContent=it.spot||it.category; cn.textContent=String(+k+1).padStart(2,'0')+' / '+items.length; }
+  show(0);
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) show(e.target.dataset.k); }); },{rootMargin:'-45% 0px -45% 0px'});
+  m.querySelectorAll('a').forEach(function(a){ io.observe(a); });
+  ideaObserve(m);
+</script>
+</body></html>

@@ -40,7 +40,7 @@ const PORTFOLIO = {
     { slug: "discover-the-tuscan-olive-trees-growing-in-california", title: "Mitsubishi x Atlas Obscura", video: "https://www.youtube.com/embed/dDVbwwbh05A", type: "youtube", coverImage: "/covers/discover-the-tuscan-olive-trees-growing-in-california.jpg" },
     { slug: "keurig", title: "Keurig", video: "https://fast.wistia.net/embed/iframe/craqv82le1", type: "wistia", cover: "/covers/keurig.webm", foodBev: 4 },
     { slug: "seventh-generation-dish-soap", title: "Seventh Generation - Dish Soap", video: "/media/seventh-generation-metaverse.mp4?v=2", type: "file", cover: "/covers/seventh-generation-metaverse.webm?v=2" },
-    { slug: "hartford-athletic", title: "Hartford Athletic - Soccer City", video: "https://player.vimeo.com/video/304629666", type: "vimeo", coverImage: "/covers/hartford-athletic.jpg" },
+    { slug: "hartford-athletic", title: "Hartford Athletic - Soccer City", video: "/media/hartford-athletic.mp4", type: "file", coverImage: "/covers/hartford-athletic.jpg" },
     { slug: "aaa", title: "AAA", video: "https://player.vimeo.com/video/639342583", type: "vimeo", cover: "/covers/aaa.webm" },
     { slug: "aaa-seriously-golf", title: "AAA Seriously - Golf", video: "https://player.vimeo.com/video/630160010", type: "vimeo", cover: "/covers/aaa-seriously-golf.webm", hideHome: true },
     { slug: "hartford-healthcare-turn-to-us", title: "Hartford Healthcare - Turn to Us", video: "https://player.vimeo.com/video/1053154383", type: "vimeo", cover: "/covers/hartford-healthcare-turn-to-us.webm", hideHome: true },

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea 1 · Dark Cinema</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#0a0a0a;color:#eee;font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  header{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:22px 32px;mix-blend-mode:difference}
+  .logo{font-size:14px;letter-spacing:.28em;text-transform:uppercase;font-weight:500}
+  nav{display:flex;gap:28px;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+  .hero{position:relative;height:100vh;overflow:hidden}
+  .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+  .hero .cap{position:absolute;left:32px;bottom:40px}
+  .hero h1{font-weight:300;font-size:clamp(40px,7vw,104px);letter-spacing:-.02em;line-height:.95}
+  .hero p{margin-top:14px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#bbb}
+  .hero .now{position:absolute;right:32px;bottom:40px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#bbb;text-align:right}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px}
+  .tile{position:relative;aspect-ratio:16/9;overflow:hidden;background:#111}
+  .tile video{width:100%;height:100%;object-fit:cover;transition:transform .8s ease, filter .4s;filter:brightness(.8)}
+  .tile:hover video{transform:scale(1.04);filter:brightness(1)}
+  .tile .t{position:absolute;left:16px;bottom:14px;right:16px;opacity:0;transform:translateY(6px);transition:.3s}
+  .tile:hover .t{opacity:1;transform:none}
+  .t b{display:block;font-weight:500;font-size:15px}
+  .t span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#bbb}
+  footer{padding:60px 32px;display:flex;justify-content:space-between;font-size:12px;color:#777;letter-spacing:.08em}
+  @media (max-width:800px){.grid{grid-template-columns:1fr}.tile .t{opacity:1;transform:none}nav{display:none}header{padding:16px}.hero .cap{left:16px}.hero .now{display:none}}
+</style></head><body>
+<header><div class="logo">Quinton Brogan</div><nav><a>Commercial</a><a>Music Video</a><a>Doc</a><a>Equipment</a><a>About</a></nav></header>
+<section class="hero" id="hero"><div class="cap"><h1>Quinton Brogan</h1><p>Director of Photography · New England</p></div><div class="now" id="now"></div></section>
+<section class="grid" id="grid"></section>
+<footer><span>©2026 Quinton Brogan</span><span>Instagram</span></footer>
+<script src="/data.js"></script><script src="common.js"></script>
+<script>
+  var items = ideaItems('commercial');
+  var hero = document.getElementById('hero'), hv = ideaVideo(items[0].cover, true), i = 0;
+  hero.prepend(hv);
+  function setNow(){ document.getElementById('now').textContent = 'Now playing — ' + items[i].title; }
+  setNow();
+  setInterval(function(){ i = (i + 1) % 6; hv.src = items[i].cover; hv.play(); setNow(); }, 7000);
+  var g = document.getElementById('grid');
+  items.forEach(function(it){
+    var a = document.createElement('a'); a.className='tile'; a.href='/portfolio/'+it.slug;
+    a.appendChild(ideaVideo(it.cover));
+    a.insertAdjacentHTML('beforeend','<div class="t"><b>'+it.client+'</b><span>'+(it.spot||it.category)+'</span></div>');
+    g.appendChild(a);
+  });
+  ideaObserve(g);
+</script>
+</body></html>
